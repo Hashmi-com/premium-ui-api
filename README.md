@@ -27,7 +27,7 @@ The answers come from `python/Functions.py`, which runs unmodified behind a JSON
 | 500 | The script failed |
 | 503 | `status` is `unavailable`: the key for that service isn't set |
 
-Browsers on other origins can't call the API, because it sends no CORS headers. While the Netlify project is private, callers also need to be signed in to the team.
+The browser API allows cross-origin calls from `https://hashmi-com.github.io`. Other browser origins are not allowed. The Netlify deployment itself must be publicly accessible for GitHub Pages visitors to reach it.
 
 ## Environment variables
 
