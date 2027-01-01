@@ -1,0 +1,15 @@
+certifi-2026.11.20-py3-none-any.whl
+charset_normalizer-3.5.3-py3-none-any.whl
+courlan-1.5.0-py3-none-any.whl
+dateparser-1.5.1-py3-none-any.whl
+htmldate-1.11.0-py3-none-any.whl
+justext-5.1.1-py3-none-any.whl
+lxml-6.1.3-cp314-cp314-pyemscripten_2026_0_wasm32.whl
+lxml_html_clean-0.4.9-py3-none-any.whl
+python_dateutil-4.0.0-py3-none-any.whl
+pytz-2026.6-py2.py3-none-any.whl
+regex-2026.3.32-cp314-cp314-pyemscripten_2026_0_wasm32.whl
+six-1.17.0-py2.py3-none-any.whl
+trafilatura-2.4.0-py3-none-any.whl
+tzlocal-5.4.5-py3-none-any.whl
+urllib3-2.8.1-py3-none-any.whl

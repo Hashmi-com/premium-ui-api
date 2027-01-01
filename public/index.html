@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Final Answer</title>
+    <meta name="description" content="Ask one question and get one answer: sums, weather, or a sentence from the web with its source." />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body data-view="home">
+    <a class="skip" href="#question">Skip to the question</a>
+
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="brand" href="/" data-home>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="2.6" rx="1.3" fill="currentColor" opacity=".32" />
+            <rect x="2" y="9.4" width="20" height="5.2" rx="1.8" fill="var(--marker)" />
+            <rect x="3" y="16.9" width="12" height="2.6" rx="1.3" fill="currentColor" opacity=".32" />
+          </svg>
+          Final Answer
+        </a>
+        <a class="bar-link" href="#api">API</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="ask" aria-label="Ask a question">
+        <h1 class="headline">One question. <span>One answer.</span></h1>
+
+        <form class="field" id="form" action="/" method="get" role="search">
+          <label class="sr-only" for="question">Your question</label>
+          <input
+            id="question" name="q" type="text" maxlength="300" required
+            autocomplete="off" autocapitalize="sentences" enterkeyhint="go"
+            placeholder="Ask anything"
+          />
+          <button class="round clear" id="clear" type="button" aria-label="Clear and start over" hidden>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+          </button>
+          <button class="round send" type="submit" aria-label="Get the answer">
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 16V4.5M5 9.2l5-5 5 5" /></svg>
+          </button>
+        </form>
+
+        <div class="tiles" id="tiles">
+          <button class="tile math" type="button" data-kind="math" data-ask="18.5 × 24">
+            <span class="tile-label">Work out a sum</span>
+            <span class="tile-sum">18.5 × 24</span>
+            <span class="equals" aria-hidden="true"><i></i><i></i></span>
+          </button>
+          <button class="tile weather" type="button" data-kind="weather" data-ask="What is the weather in Lisbon?">
+            <span class="sun" aria-hidden="true"></span>
+            <span class="tile-label">Check the weather</span>
+            <span class="tile-place">Lisbon</span>
+          </button>
+          <button class="tile search" type="button" data-kind="search" data-ask="What is a lighthouse?">
+            <span class="tile-label">Look something up</span>
+            <span class="tile-question">What is a lighthouse?</span>
+            <span class="page" aria-hidden="true"><i></i><i></i><i class="hit"></i><i class="hit short"></i><i></i><i></i></span>
+          </button>
+        </div>
+
+        <article class="stage" id="stage" tabindex="-1" aria-label="Answer" hidden></article>
+        <p class="sr-only" id="live" aria-live="polite"></p>
+      </section>
+
+      <section class="api" id="api" aria-labelledby="api-title">
+        <div class="api-inner">
+          <div class="api-intro">
+            <h2 id="api-title">The same answer, for your code.</h2>
+            <p>Send a question to <code>/api/ask</code> and get JSON back. The example follows whatever you asked last.</p>
+          </div>
+
+          <div class="console">
+            <div class="pane">
+              <div class="pane-head">
+                <div class="tabs" role="tablist" aria-label="Request language">
+                  <button role="tab" id="tab-curl" aria-controls="request" aria-selected="true" data-lang="curl">curl</button>
+                  <button role="tab" id="tab-js" aria-controls="request" aria-selected="false" tabindex="-1" data-lang="js">JavaScript</button>
+                  <button role="tab" id="tab-python" aria-controls="request" aria-selected="false" tabindex="-1" data-lang="python">Python</button>
+                </div>
+                <button class="copy" type="button" id="copy-request">Copy</button>
+              </div>
+              <pre id="request" role="tabpanel" aria-labelledby="tab-curl" tabindex="0"><code></code></pre>
+            </div>
+            <div class="pane">
+              <div class="pane-head"><span class="pane-title" id="response-title">Response</span></div>
+              <pre id="response" tabindex="0" role="region" aria-labelledby="response-title"><code></code></pre>
+            </div>
+          </div>
+
+          <dl class="fields">
+            <div><dt>kind</dt><dd><b>math</b>, <b>weather</b> or <b>search</b></dd></div>
+            <div><dt>status</dt><dd><b>answered</b>, <b>unanswered</b> when nothing could be confirmed, or <b>unavailable</b> when a service isn’t connected</dd></div>
+            <div><dt>answer</dt><dd>One sentence of plain text</dd></div>
+            <div><dt>source</dt><dd>The page a web answer came from</dd></div>
+            <div><dt>detail</dt><dd>The sum’s result, or the city, conditions and temperature</dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

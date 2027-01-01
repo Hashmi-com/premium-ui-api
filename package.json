@@ -1,0 +1,15 @@
+{
+  "name": "final-answer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --check public/app.js",
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "pyodide": "314.0.8"
+  },
+  "devDependencies": {
+    "@netlify/functions": "^7.1.1"
+  }
+}
